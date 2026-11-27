@@ -218,19 +218,30 @@ function ensure_schema(PDO $pdo): void {
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 slug TEXT UNIQUE NOT NULL,
                 title TEXT NOT NULL,
+                seo_title TEXT,
+                meta_description TEXT,
                 pillar_id INTEGER DEFAULT 1,
                 pillar_title TEXT,
                 category TEXT,
                 duration TEXT,
                 duration_days INTEGER DEFAULT 1,
+                duration_nights INTEGER DEFAULT 0,
                 routing TEXT,
                 featured INTEGER DEFAULT 0,
                 hero_image TEXT,
                 card_image TEXT,
+                gallery_images_json TEXT,
                 overview TEXT,
                 highlights_json TEXT,
+                destinations_json TEXT,
+                starting_point TEXT,
+                ending_point TEXT,
+                inclusions_json TEXT,
+                exclusions_json TEXT,
+                itinerary_json TEXT,
                 price REAL DEFAULT 0,
                 price_display TEXT,
+                price_note TEXT,
                 fitness_level TEXT,
                 group_type TEXT,
                 best_time TEXT,
@@ -239,25 +250,47 @@ function ensure_schema(PDO $pdo): void {
                 updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
             );
         ");
+
+        // Safe auto-migration for existing SQLite installations
+        $extraCols = [
+            'seo_title TEXT', 'meta_description TEXT', 'duration_nights INTEGER DEFAULT 0',
+            'gallery_images_json TEXT', 'destinations_json TEXT', 'starting_point TEXT',
+            'ending_point TEXT', 'inclusions_json TEXT', 'exclusions_json TEXT',
+            'itinerary_json TEXT', 'price_note TEXT'
+        ];
+        foreach ($extraCols as $colDef) {
+            try { $pdo->exec("ALTER TABLE tours ADD COLUMN $colDef"); } catch (Exception $e) {}
+        }
     } else {
         $pdo->exec("
             CREATE TABLE IF NOT EXISTS tours (
                 id INT AUTO_INCREMENT PRIMARY KEY,
                 slug VARCHAR(191) UNIQUE NOT NULL,
                 title VARCHAR(255) NOT NULL,
+                seo_title VARCHAR(255),
+                meta_description TEXT,
                 pillar_id INT DEFAULT 1,
                 pillar_title VARCHAR(255),
                 category VARCHAR(255),
                 duration VARCHAR(100),
                 duration_days INT DEFAULT 1,
+                duration_nights INT DEFAULT 0,
                 routing TEXT,
                 featured TINYINT(1) DEFAULT 0,
                 hero_image VARCHAR(500),
                 card_image VARCHAR(500),
-                overview TEXT,
-                highlights_json TEXT,
+                gallery_images_json LONGTEXT,
+                overview LONGTEXT,
+                highlights_json LONGTEXT,
+                destinations_json LONGTEXT,
+                starting_point VARCHAR(255),
+                ending_point VARCHAR(255),
+                inclusions_json LONGTEXT,
+                exclusions_json LONGTEXT,
+                itinerary_json LONGTEXT,
                 price DECIMAL(10,2) DEFAULT 0,
                 price_display VARCHAR(100),
+                price_note VARCHAR(255),
                 fitness_level VARCHAR(100),
                 group_type VARCHAR(100),
                 best_time VARCHAR(255),

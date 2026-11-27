@@ -62,6 +62,22 @@ if ($uri === '/admin') {
     exit;
 }
 
+// 2b. Dynamic Tour Package Routing Fallback
+if (preg_match('#^/tours/([a-zA-Z0-9_-]+)/?$#', $uri, $matches)) {
+    $tourSlug = $matches[1];
+    $staticHtml = $root . '/tours/' . $tourSlug . '/index.html';
+    if (!file_exists($staticHtml)) {
+        $_GET['slug'] = $tourSlug;
+        if (file_exists($root . '/tours/view.php')) {
+            require $root . '/tours/view.php';
+            exit;
+        } elseif (file_exists(__DIR__ . '/../public/tours/view.php')) {
+            require __DIR__ . '/../public/tours/view.php';
+            exit;
+        }
+    }
+}
+
 // 3. Directory with index.php (e.g. /admin/)
 if ($path && is_dir($path) && file_exists($path . '/index.php')) {
     require $path . '/index.php';

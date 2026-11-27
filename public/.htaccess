@@ -61,6 +61,13 @@ DirectoryIndex index.php index.html
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
   RewriteRule ^(.*)$ $1/index.html [L]
+
+  # ----------------------------------------------------------------------------
+  # 8. DYNAMIC TOURS FALLBACK: If tour slug does not exist as static file, route to view.php
+  # ----------------------------------------------------------------------------
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^tours/([a-zA-Z0-9_-]+)/?$ /tours/view.php?slug=$1 [QSA,L]
 </IfModule>
 
 # Security Headers

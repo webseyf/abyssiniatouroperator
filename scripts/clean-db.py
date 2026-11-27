@@ -8,3 +8,4 @@ for db in ['public/api/data/abyssinian.sqlite', 'dist/api/data/abyssinian.sqlite
         print(f"Cleaned {db}")
     except Exception as e:
         print(f"Error {db}: {e}")
+

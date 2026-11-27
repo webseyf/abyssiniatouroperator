@@ -319,5 +319,106 @@ import { siteConfig } from '../../config/site';
 
   // Run on initial load
   applyFilters();
+
+  // Dynamically sync newly added packages from database (/api/tours.php)
+  async function syncDatabaseTours() {
+    try {
+      const res = await fetch('/api/tours.php');
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.tours)) return;
+
+      const grid = document.getElementById('toursGrid');
+      if (!grid) return;
+
+      const existingSlugs = new Set();
+      grid.querySelectorAll('a[href^="/tours/"]').forEach(a => {
+        const href = a.getAttribute('href') || '';
+        const match = href.match(/\/tours\/([^\/?#]+)/);
+        if (match) existingSlugs.add(match[1]);
+      });
+
+      let addedAny = false;
+      data.tours.forEach((tour: any) => {
+        if (!existingSlugs.has(tour.slug)) {
+          existingSlugs.add(tour.slug);
+          addedAny = true;
+
+          const card = document.createElement('article');
+          card.className = 'tour-card';
+          card.setAttribute('data-pillar', String(tour.pillar_id || '1'));
+          card.setAttribute('data-title', (tour.title || '').toLowerCase());
+
+          const priceBadge = tour.price_display 
+            ? `<div class="card-price-badge"><span>From ${tour.price_display}</span></div>` 
+            : '';
+          const pricingStrip = tour.price_display 
+            ? `<div class="card-pricing-strip"><span class="p-note">From <strong>${tour.price_display}</strong> / person (2 pax)</span></div>` 
+            : '';
+          const heroImg = tour.card_image || tour.hero_image || '/images/home/hero-lalibela.jpg';
+
+          card.innerHTML = `
+            <div class="card-media">
+              <img src="${heroImg}" alt="${tour.title}" loading="lazy" class="tour-img" width="400" height="250">
+              <div class="card-duration-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>${tour.duration || 'Custom'}</span>
+              </div>
+              ${priceBadge}
+            </div>
+            <div class="card-body">
+              <div class="card-category-line">
+                <span class="category-tag">${tour.category || 'Private Expedition'}</span>
+              </div>
+              <h3 class="card-title">
+                <a href="/tours/${tour.slug}">${tour.title}</a>
+              </h3>
+              <div class="card-route">
+                <span class="route-label">Route:</span>
+                <span class="route-text">${tour.routing || 'Direct Ground Routing'}</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              ${pricingStrip}
+              <div class="card-btn-duo">
+                <a href="/tours/${tour.slug}" class="btn-card-view">[ View Itinerary ]</a>
+                <a href="/contact-us?tour=${encodeURIComponent(tour.title)}" class="btn btn-gold btn-sm">Get Quote</a>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+
+      if (addedAny) {
+        // Re-query cards and re-run filter
+        const updatedCards = document.querySelectorAll('.tour-card');
+        let visibleCount = 0;
+        updatedCards.forEach(c => {
+          const cardPillar = c.getAttribute('data-pillar');
+          const cardText = (c.textContent || '').toLowerCase();
+          const matchesPillar = activePillar === 'all' || cardPillar === activePillar;
+          const matchesSearch = !searchTerm || cardText.includes(searchTerm);
+          if (matchesPillar && matchesSearch) {
+            (c as HTMLElement).style.display = 'flex';
+            visibleCount++;
+          } else {
+            (c as HTMLElement).style.display = 'none';
+          }
+        });
+        if (resultsCount) {
+          resultsCount.innerHTML = `Showing <strong>${visibleCount}</strong> master itineraries`;
+        }
+      }
+    } catch (e) {
+      // Graceful fallback to static list
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncDatabaseTours);
+  } else {
+    syncDatabaseTours();
+  }
 </script>
 
