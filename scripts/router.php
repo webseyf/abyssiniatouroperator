@@ -1,11 +1,12 @@
 <?php
 /**
  * Local Development Server Router for Abyssinian Tour Operator
- * Usage: php -S 127.0.0.1:8000 scripts/router.php
+ * Serves Astro compiled static files + PHP API + Admin Dashboard
  */
 
 $root = realpath(__DIR__ . '/../dist');
-$uri  = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+$rawUri = $_SERVER['REQUEST_URI'];
+$uri = urldecode(parse_url($rawUri, PHP_URL_PATH));
 
 // Security check against directory traversal
 $path = realpath($root . $uri);
@@ -15,18 +16,47 @@ if ($path && strpos($path, $root) !== 0) {
     exit;
 }
 
-// 1. Direct file exists (images, css, js, php)
+// MIME types map
+$mimeTypes = [
+    'css'   => 'text/css; charset=UTF-8',
+    'js'    => 'application/javascript; charset=UTF-8',
+    'mjs'   => 'application/javascript; charset=UTF-8',
+    'json'  => 'application/json; charset=UTF-8',
+    'png'   => 'image/png',
+    'jpg'   => 'image/jpeg',
+    'jpeg'  => 'image/jpeg',
+    'gif'   => 'image/gif',
+    'webp'  => 'image/webp',
+    'svg'   => 'image/svg+xml',
+    'ico'   => 'image/x-icon',
+    'woff'  => 'font/woff',
+    'woff2' => 'font/woff2',
+    'ttf'   => 'font/ttf',
+    'eot'   => 'application/vnd.ms-fontobject',
+    'xml'   => 'application/xml; charset=UTF-8',
+    'txt'   => 'text/plain; charset=UTF-8',
+    'html'  => 'text/html; charset=UTF-8'
+];
+
+// 1. If physical file exists
 if ($path && is_file($path)) {
-    // If it's a PHP file, execute it
-    if (pathinfo($path, PATHINFO_EXTENSION) === 'php') {
+    $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+    // If it's a PHP file, execute it!
+    if ($ext === 'php') {
         require $path;
         exit;
     }
-    // Static asset (let built-in server serve it directly with proper MIME type)
-    return false;
+
+    // Serve static asset with correct MIME type
+    $mime = $mimeTypes[$ext] ?? 'application/octet-stream';
+    header('Content-Type: ' . $mime);
+    header('Content-Length: ' . filesize($path));
+    readfile($path);
+    exit;
 }
 
-// 2. Trailing slash on /admin
+// 2. Trailing slash redirect for directories
 if ($uri === '/admin') {
     header('Location: /admin/', true, 301);
     exit;
