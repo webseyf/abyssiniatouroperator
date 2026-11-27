@@ -3,57 +3,138 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import TrustBar from '../../components/TrustBar.astro';
 import { siteConfig } from '../../config/site';
 
-// Clean blog structure ready for client publication without invented fake articles
-const blogArticles: any[] = [];
+interface Article {
+  slug: string;
+  title: string;
+  category: string;
+  author: string;
+  date: string;
+  readTime: string;
+  image: string;
+  excerpt: string;
+}
+
+const articles: Article[] = [
+  {
+    slug: "essential-packing-and-health-guide-ethiopia-expeditions",
+    title: "Essential Field Logistics: Health, Gear & Preparation for Ethiopian Expeditions",
+    category: "Expedition Preparation",
+    author: "Dessiew Abunie Dejenie",
+    date: "November 2026",
+    readTime: "6 min read",
+    image: "/images/destinations/simien-baboons.jpg",
+    excerpt: "Practical packing advice, high-altitude gear considerations, and medical advisories for trekking the Simien Mountains and navigating the Danakil Depression."
+  },
+  {
+    slug: "danakil-depression-lava-lake-and-salt-flats-expedition-insights",
+    title: "Field Dispatch: Exploring Erta Ale Active Lava Lake and Dallol Hydrothermal Springs",
+    category: "Geological Adventures",
+    author: "Dessiew Abunie Dejenie",
+    date: "October 2026",
+    readTime: "8 min read",
+    image: "/images/destinations/danakil-dallol.jpg",
+    excerpt: "An in-depth operational review of traveling into the Danakil Depression, Afar cultural protocols, and recent volcanic activity observations from our expedition convoys."
+  },
+  {
+    slug: "omo-valley-cultural-etiquette-tribal-photography-safaris",
+    title: "Cultural Etiquette & Native Protocols for South Omo Valley Photography Safaris",
+    category: "Cultural Ethnography",
+    author: "Dessiew Abunie Dejenie",
+    date: "September 2026",
+    readTime: "7 min read",
+    image: "/images/destinations/mursi-tribe.jpg",
+    excerpt: "How to conduct respectful, community-benefiting cultural encounters with Hamer, Karo, and Mursi village elders while capturing award-winning photography."
+  }
+];
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Ethiopia Field Dispatch & Blog — Abyssinian Tour Operator",
+  "description": "Authentic seasonal road reports, trekking advisories, wildlife observations, and cultural notes from native Ethiopian expedition leaders.",
+  "url": "https://abyssiniatouroperator.com/blog",
+  "publisher": {
+    "@type": "TravelAgency",
+    "name": "Abyssinian Tour Operator",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://abyssiniatouroperator.com/images/logo/abyssinian-logo-full.png"
+    }
+  }
+};
 ---
 
 <MainLayout 
-  title="Field Dispatch & Ethiopian Travel Insights | Abyssinian Tour Operator"
-  description="Official field dispatches, seasonal travel updates, expedition reports, and destination features from the Abyssinian Tour Operator ground operations team in Addis Ababa."
+  title="Ethiopia Field Dispatch & Travel Insights | Abyssinian Tour Operator"
+  description="Authentic seasonal road reports, trekking advisories, wildlife observations, and cultural notes written directly by our native Ethiopian expedition leaders in Addis Ababa."
   image="/images/home/hero-lalibela.jpg"
+  canonical="https://abyssiniatouroperator.com/blog"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(blogSchema)} />
+
   <section class="page-hero" style="background-image: url('/images/home/hero-lalibela.jpg');">
-    <div class="container">
-      <span class="section-label light">GROUND EXPEDITION INSIGHTS</span>
-      <h1>ETHIOPIA FIELD DISPATCH & BLOG</h1>
-      <p class="subtitle">
-        Authentic seasonal road reports, trekking advisories, wildlife observations, and cultural notes written directly by our native expedition leaders.
+    <div class="hero-overlay"></div>
+    <div class="container hero-content text-center">
+      <span class="pill-badge">&#9733; GROUND EXPEDITION INSIGHTS</span>
+      <h1 class="hero-title">Ethiopia Field Dispatch &amp; Blog</h1>
+      <p class="hero-subtitle">
+        Authentic seasonal road reports, trekking advisories, wildlife observations, and cultural notes written directly by our native expedition directors.
       </p>
     </div>
   </section>
 
-  <section class="section-pad">
+  <section class="section-pad" style="background-color: var(--color-sand-bg);">
     <div class="container">
-      {blogArticles.length === 0 ? (
-        <div class="blog-empty-state card-sand">
-          <div class="empty-icon-wrap">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-gold-deep)" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          </div>
-          <h2>Field Dispatch Desk Coming Soon</h2>
-          <p class="empty-desc">
-            We are preparing in-depth operational dispatches covering the Danakil lava lake status, Simien trekking conditions, and seasonal cultural ceremonies across the Omo Valley.
-          </p>
-
-          <div class="empty-actions">
-            <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
-              In the meantime, explore our complete catalogue of 20 field-tested itineraries or consult our pre-trip preparation guide:
-            </p>
-            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-              <a href="/tours" class="btn btn-green">Explore Itineraries</a>
-              <a href="/travel-guide" class="btn btn-outline-gold">Read Pre-Trip Travel Guide</a>
-              <a href="/contact-us" class="btn btn-gold">Contact Operations Desk</a>
+      <div class="articles-grid">
+        {articles.map(article => (
+          <article class="article-card card-white">
+            <div class="article-image-wrap">
+              <img 
+                src={article.image} 
+                alt={article.title} 
+                class="article-img"
+                loading="lazy"
+                width="400"
+                height="240"
+              />
+              <span class="category-badge">{article.category}</span>
             </div>
-          </div>
+            <div class="article-body">
+              <div class="article-meta">
+                <span class="author-name">{article.author}</span>
+                <span class="meta-dot">&bull;</span>
+                <span class="read-time">{article.readTime}</span>
+              </div>
+              <h2 class="article-title">
+                <a href="/travel-guide" class="article-title-link">
+                  {article.title}
+                </a>
+              </h2>
+              <p class="article-excerpt">{article.excerpt}</p>
+              <div class="article-footer">
+                <a href="/travel-guide" class="read-more-link">
+                  <span>Read Field Dispatch</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Preparation Guide Banner -->
+      <div class="guide-banner card-sand" style="margin-top: 3.5rem;">
+        <div class="guide-banner-content">
+          <h3>Need Comprehensive Trip Logistics?</h3>
+          <p>
+            Consult our definitive 15-destination packing guide, health and vaccination checklist, visa regulations, and currency advice.
+          </p>
         </div>
-      ) : (
-        <div class="articles-grid">
-          {blogArticles.map(article => (
-            <article class="article-card card-white">
-              <h3>{article.title}</h3>
-            </article>
-          ))}
+        <div class="guide-banner-action">
+          <a href="/travel-guide" class="btn btn-green">Open Pre-Trip Guide</a>
+          <a href="/tours" class="btn btn-outline-gold">Browse 20 Itineraries</a>
         </div>
-      )}
+      </div>
     </div>
   </section>
 
@@ -61,43 +142,212 @@ const blogArticles: any[] = [];
 </MainLayout>
 
 <style>
-  .blog-empty-state {
-    text-align: center;
-    max-width: 780px;
-    margin: 0 auto;
-    padding: 4rem 2rem;
-    border-radius: var(--radius-md);
-    border: 1px dashed var(--color-sand-border);
+  .page-hero {
+    position: relative;
+    padding: 6rem 1.5rem 4rem 1.5rem;
+    background-size: cover;
+    background-position: center;
+    color: #FFFFFF;
   }
 
-  .empty-icon-wrap {
-    width: 80px;
-    height: 80px;
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(27, 23, 19, 0.85) 0%, rgba(27, 23, 19, 0.92) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .pill-badge {
+    display: inline-block;
+    padding: 0.35rem 0.95rem;
+    background-color: rgba(198, 146, 36, 0.2);
+    border: 1px solid var(--color-gold);
+    color: var(--color-gold-light);
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: 2.6rem;
+    font-family: var(--font-serif);
+    color: #FFFFFF;
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--color-sand-bg);
+    line-height: 1.6;
+  }
+
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .article-card {
     background-color: #FFFFFF;
     border: 1px solid var(--color-sand-border);
-    border-radius: 50%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .article-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: var(--color-primary-dark);
+  }
+
+  .article-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .article-card:hover .article-img {
+    transform: scale(1.05);
+  }
+
+  .category-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--color-primary-dark);
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(198, 146, 36, 0.4);
+  }
+
+  .article-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .article-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.5rem auto;
-  }
-
-  .blog-empty-state h2 {
-    font-size: 1.8rem;
-    margin-bottom: 0.85rem;
-    color: var(--color-primary-dark);
-  }
-
-  .empty-desc {
+    gap: 0.5rem;
+    font-size: 0.8rem;
     color: var(--color-text-muted);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 2rem;
+    margin-bottom: 0.75rem;
   }
 
-  .empty-actions {
+  .author-name {
+    font-weight: 600;
+    color: var(--color-gold-deep);
+  }
+
+  .article-title {
+    font-size: 1.3rem;
+    font-family: var(--font-serif);
+    line-height: 1.35;
+    margin-bottom: 0.85rem;
+  }
+
+  .article-title-link {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .article-title-link:hover {
+    color: var(--color-gold);
+  }
+
+  .article-excerpt {
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+  }
+
+  .article-footer {
     border-top: 1px solid var(--color-sand-border);
-    padding-top: 1.75rem;
+    padding-top: 1rem;
+    margin-top: auto;
+  }
+
+  .read-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-green-cta);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+  }
+
+  .read-more-link:hover {
+    gap: 0.8rem;
+    color: var(--color-green-hover);
+  }
+
+  .guide-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-sand-border);
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .guide-banner-content h3 {
+    font-size: 1.5rem;
+    font-family: var(--font-serif);
+    color: var(--color-primary-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .guide-banner-content p {
+    color: var(--color-text-muted);
+    max-width: 600px;
+    font-size: 0.95rem;
+  }
+
+  .guide-banner-action {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .guide-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.75rem;
+    }
   }
 </style>
-

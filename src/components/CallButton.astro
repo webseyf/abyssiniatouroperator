@@ -1,0 +1,142 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  phone?: string;
+  phoneDisplay?: string;
+}
+
+const {
+  phone = siteConfig.contact.phone, // +251920009100
+  phoneDisplay = siteConfig.contact.phoneDisplay // +251 920 009 100
+} = Astro.props;
+
+const telUrl = `tel:${phone.replace(/[^\d+]/g, '')}`;
+---
+
+<!-- Floating Call Contact Button (Bottom-Right on All Public Pages) -->
+<aside class="floating-call-wrap" aria-label="Direct Phone Call Contact">
+  <a 
+    href={telUrl} 
+    class="call-float-btn" 
+    aria-label={`Call Abyssinian Tour Operator directly at ${phoneDisplay}`}
+    title={`Call 24/7 Field Support: ${phoneDisplay}`}
+  >
+    <div class="call-icon-circle">
+      <span class="call-pulse-ring"></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      </svg>
+    </div>
+    <span class="call-float-label">Call Us</span>
+  </a>
+</aside>
+
+<style>
+  .floating-call-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 990;
+    pointer-events: auto;
+  }
+
+  .call-float-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, #C69224 0%, #9A6F15 100%);
+    color: #FFFFFF !important;
+    padding: 0.45rem 1.05rem 0.45rem 0.45rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 20px rgba(198, 146, 36, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.3px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .call-float-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 28px rgba(198, 146, 36, 0.65), 0 4px 12px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #E8BF5C 0%, #C69224 100%);
+    color: #14110E !important;
+  }
+
+  .call-icon-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #1B1713;
+    color: #E8BF5C;
+    flex-shrink: 0;
+  }
+
+  .call-float-btn:hover .call-icon-circle {
+    background-color: #FFFFFF;
+    color: #9A6F15;
+  }
+
+  .call-pulse-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid #C69224;
+    animation: callPulse 2.2s infinite ease-out;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @keyframes callPulse {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.9;
+    }
+    50% {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+  }
+
+  .call-float-label {
+    padding-right: 0.25rem;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  @media (max-width: 680px) {
+    .floating-call-wrap {
+      bottom: 16px;
+      right: 14px;
+    }
+
+    .call-float-btn {
+      padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+      gap: 0.45rem;
+    }
+
+    .call-icon-circle {
+      width: 36px;
+      height: 36px;
+    }
+
+    .call-icon-circle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .call-float-label {
+      font-size: 0.82rem;
+    }
+  }
+</style>

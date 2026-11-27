@@ -3,10 +3,18 @@
 # Canonical Domain: https://abyssiniatouroperator.com
 # ==============================================================================
 
+# Set default directory index
+DirectoryIndex index.php index.html
+
 # Enable Rewrite Engine
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # ----------------------------------------------------------------------------
+  # ADMIN ACCESS: Ensure trailing slash for /admin
+  # ----------------------------------------------------------------------------
+  RewriteRule ^admin$ /admin/ [R=301,L]
 
   # ----------------------------------------------------------------------------
   # 1. DOMAIN MIGRATION: 301 Permanent Redirect from Old Domain

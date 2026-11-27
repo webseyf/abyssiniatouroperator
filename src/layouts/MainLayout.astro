@@ -3,6 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuoteModal from '../components/QuoteModal.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import CallButton from '../components/CallButton.astro';
 import { siteConfig } from '../config/site';
 import '../styles/global.css';
 
@@ -23,8 +24,11 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const cleanPath = currentPath.replace(/\/+$/, '') || '/';
 const fullImageUrl = image.startsWith('http') ? image : `${siteConfig.url}${image}`;
-const canonicalUrl = canonical.startsWith('http') ? canonical : `${siteConfig.url}${canonical}`;
+const canonicalUrl = (canonical && canonical.startsWith('http') && !canonical.includes('localhost')) 
+  ? canonical 
+  : `${siteConfig.url}${cleanPath === '/' ? '' : cleanPath}`;
 
 const schemaOrg = {
   "@context": "https://schema.org",
@@ -86,6 +90,7 @@ const schemaOrg = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullImageUrl} />
     <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -93,6 +98,7 @@ const schemaOrg = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullImageUrl} />
+    <meta name="twitter:creator" content="@abyssinian_tours" />
 
     <!-- Favicons with New Official Emblem -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -119,6 +125,9 @@ const schemaOrg = {
 
     <!-- Floating WhatsApp Quick Dispatch (Bottom-Left) -->
     <WhatsAppButton />
+
+    <!-- Floating Direct Call Dispatch (Bottom-Right) -->
+    <CallButton />
   </body>
 </html>
 
