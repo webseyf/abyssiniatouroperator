@@ -97,3 +97,4 @@ for chunk in tour_chunks[1:]:
 conn.commit()
 print(f"Successfully inserted/updated {count} tours into SQLite database.")
 conn.close()
+

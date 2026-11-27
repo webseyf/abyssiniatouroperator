@@ -6,3 +6,4 @@ echo "Valid login test: " . ($valid['success'] ? 'SUCCESS' : 'FAILED: ' . $valid
 
 $invalid = attempt_login('admin', 'wrongpass');
 echo "Invalid login test: " . (!$invalid['success'] ? 'SUCCESS (Blocked)' : 'FAILED') . "\n";
+

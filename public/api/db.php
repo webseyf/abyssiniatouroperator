@@ -532,3 +532,4 @@ function update_setting(string $key, $value, string $group = 'general'): bool {
         }
     }
 }
+

@@ -179,3 +179,4 @@ $loggedOutNotice = isset($_GET['logged_out']) ? 'You have been safely signed out
 </div>
 </body>
 </html>
+

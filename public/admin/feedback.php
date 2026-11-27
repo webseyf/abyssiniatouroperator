@@ -170,3 +170,4 @@ $countApproved = (int)$pdo->query("SELECT COUNT(*) FROM feedback_testimonials WH
 </div>
 
 <?php require_once __DIR__ . '/footer.php'; ?>
+

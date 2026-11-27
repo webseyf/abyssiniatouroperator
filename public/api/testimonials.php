@@ -71,3 +71,4 @@ try {
         'message' => 'Unable to load testimonials at this time.'
     ]);
 }
+

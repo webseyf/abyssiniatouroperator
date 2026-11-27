@@ -143,3 +143,4 @@ function get_flash(): ?array {
     }
     return null;
 }
+

@@ -24,3 +24,4 @@ defined('DB_NAME')     || define('DB_NAME', 'abyssinian_db');
 defined('DB_USER')     || define('DB_USER', 'abyssinian_user');
 defined('DB_PASS')     || define('DB_PASS', '');
 defined('DB_CHARSET')  || define('DB_CHARSET', 'utf8mb4');
+

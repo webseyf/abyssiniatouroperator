@@ -101,3 +101,4 @@ $flash = get_flash();
           <span><?= htmlspecialchars($flash['message']) ?></span>
         </div>
       <?php endif; ?>
+
